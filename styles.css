@@ -1,0 +1,160 @@
+/* General Styles */
+:root {
+    --primary-color: #3b5998; /* Blue */
+    --secondary-color: #f8f9fa; /* Light Gray */
+    --text-color: #333;
+    --link-color: #007bff;
+    --background-color: #f0f2f5;
+    --card-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+h1, h2 {
+    color: var(--primary-color);
+    margin-bottom: 0.5em;
+}
+
+a {
+    color: var(--link-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Header and Footer */
+.main-header, .main-footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    background-color: #fff;
+}
+
+.main-header {
+    border-bottom: 1px solid #ddd;
+}
+
+.main-footer {
+    border-top: 1px solid #ddd;
+    margin-top: 2rem;
+}
+
+/* Main Page (index.html) */
+.recetas-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.receta-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.receta-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.receta-card a {
+    display: block;
+    color: inherit;
+}
+
+.receta-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-content h2 {
+    font-size: 1.5rem;
+    margin-top: 0;
+}
+
+/* Recipe Detail Page */
+.recipe-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem;
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+}
+
+.back-link {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.receta-detalle {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    padding-bottom: 2rem;
+}
+
+.receta-detalle-img {
+    width: 100%;
+    height: auto;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.seccion-ingredientes, .seccion-instrucciones {
+    padding: 1rem 2rem;
+}
+
+.seccion-ingredientes ul, .seccion-instrucciones ol {
+    padding-left: 20px;
+}
+
+.seccion-ingredientes li, .seccion-instrucciones li {
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .main-header, .main-footer, .recipe-header {
+        padding: 1rem;
+    }
+
+    .recetas-lista {
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .receta-card a {
+        text-align: center;
+    }
+
+    .card-content {
+        padding: 1rem;
+    }
+
+    .receta-detalle {
+        margin: 1rem auto;
+    }
+}
